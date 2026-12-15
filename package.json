@@ -47,11 +47,11 @@
   },
   "homepage": "https://openphysics.github.io/pyro",
   "devDependencies": {
-    "@biomejs/biome": "^2.6.9",
+    "@biomejs/biome": "^2.6.10",
     "husky": "^9.1.7",
-    "lint-staged": "^17.6.2",
+    "lint-staged": "^17.6.3",
     "typescript": "^7.0.2",
-    "vite": "^8.4.0"
+    "vite": "^8.4.1"
   },
   "dependencies": {
     "@astral-sh/ruff-wasm-web": "^0.17.6",
