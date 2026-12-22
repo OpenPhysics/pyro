@@ -54,7 +54,7 @@
     "vite": "^8.4.4"
   },
   "dependencies": {
-    "@astral-sh/ruff-wasm-web": "^0.17.7",
+    "@astral-sh/ruff-wasm-web": "^0.17.8",
     "@codemirror/autocomplete": "^6.20.4",
     "@codemirror/lang-python": "^6.2.1",
     "@codemirror/lint": "^6.9.8",
@@ -64,7 +64,7 @@
     "codemirror": "^6.0.2",
     "dompurify": "^3.5.1",
     "katex": "^0.19.1",
-    "marked": "^18.4.1",
+    "marked": "^18.4.2",
     "rainbowbrackets": "^2.0.2"
   },
   "lint-staged": {
