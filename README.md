@@ -9,13 +9,13 @@ A modern single-page web application for writing and running VPython code direct
 - **Live Execution** - Run your VPython code and see results immediately in a sandboxed iframe
 - **Output & Instructions Tabs** - Switch between simulation output and markdown instructions for each example
 - **Dynamic Examples** - Examples loaded from `src/examples/`; each has a `.py` file and matching `.md` instructions
-- **Collapsible Sidebar** - Run, stop, save, load, reset, console, fullscreen, font size, and theme controls
+- **Collapsible Sidebar** - Run, stop, snippets (save and load), download, console, reset, full screen, font size, shortcuts, and theme controls
 - **View Modes** - Switch between code-only, split (half/half), and output-only views via the top bar
 - **Font Size Controls** - Increase or decrease editor font size from the sidebar
 - **Dark / Projector Themes** - Dark mode (default) and a light projector mode for presentations (WCAG-compliant)
 - **Console Panel** - Toggleable console output for `print()` statements
-- **Keyboard Shortcuts** - `Ctrl+Enter` / `Cmd+Enter` to run, `Ctrl+S` / `Cmd+S` to save, `?` for shortcuts
-- **Local Storage** - Code is saved to and loaded from the browser's local storage, plus named snippets you can save and reload
+- **Keyboard Shortcuts** - `Ctrl+Enter` / `Cmd+Enter` to run, `Ctrl+S` / `Cmd+S` to open the save/load snippets dialog, `?` for shortcuts
+- **Local Storage** - Code is automatically saved to and loaded from the browser's local storage, plus named snippets you can save and reload
 - **Python Linting** - Ruff (WASM) lint gutter with VPython-aware suppressions
 - **Resizable Panels** - Drag the gutter between editor and output to resize
 - **Responsive Layout** - Works on desktop and tablet devices
@@ -27,7 +27,7 @@ A modern single-page web application for writing and running VPython code direct
 2. Click **Run** in the sidebar (or press `Ctrl+Enter`) to execute
 3. View the 3D visualization in the **Output** tab, or read **Instructions** for the current example
 4. Use the **view mode buttons** in the top bar to toggle between code-only, split, and output-only views
-5. Adjust editor font size with the **A+** / **A-** buttons in the sidebar
+5. Adjust editor font size with the **Font Larger** (A+) / **Font Smaller** (A-) buttons in the sidebar
 6. Toggle the **Console** to see `print()` output
 7. Switch between **Dark Mode** and **Projector Mode** for different environments
 
@@ -82,6 +82,8 @@ Add a new pair of files to include it in the examples dropdown automatically.
 
 ## Local Development
 
+Requires Node.js 26 or later and npm 10 or later (see `engines` in `package.json`).
+
 ```bash
 npm install
 npm run dev
@@ -99,7 +101,7 @@ Output will be in the `dist/` directory.
 
 ### Scripts
 
-- `npm run dev` - Start development server
+- `npm run dev` (alias `npm run serve`) - Start development server
 - `npm run build` - Build for production
 - `npm run preview` - Preview production build
 - `npm run check` (alias `npm run lint`) - Lint and format check (Biome)

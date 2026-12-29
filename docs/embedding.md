@@ -78,7 +78,7 @@ Show just the editor for code review or documentation:
 
 ```html
 <iframe
-  src="https://openphysics.github.io/pyro/?header=false&sidebar=false&view=code&example=binary-star"
+  src="https://openphysics.github.io/pyro/?header=false&sidebar=false&view=code&example=solar-system"
   width="100%"
   height="500">
 </iframe>
@@ -90,7 +90,7 @@ Perfect for embedding a running simulation in a blog post:
 
 ```html
 <iframe
-  src="https://openphysics.github.io/pyro/?sidebar=false&view=output&tab=output&run=true&example=spring-mass"
+  src="https://openphysics.github.io/pyro/?sidebar=false&view=output&tab=output&run=true&example=spring-oscillation"
   width="100%"
   height="450">
 </iframe>
@@ -115,8 +115,8 @@ Examples are loaded from the `src/examples/` directory (including subfolders). E
 - `basic-shapes` - Introduction to VPython objects
 - `bouncing-ball` - Simple animation with collision
 - `projectile-motion` - Physics simulation
-- `spring-mass` - Harmonic oscillator
-- `binary-star` - Gravitational orbit simulation
+- `solar-system` - Planets moving on circular orbits around the Sun
+- `spring-oscillation` - Damped mass-spring oscillator
 
 To see all available examples, check the examples dropdown in the editor or browse the `src/examples/` directory.
 
@@ -126,11 +126,11 @@ All query parameters are sanitized to prevent XSS attacks:
 
 - **Example keys** are validated against a whitelist of known examples
 - **Enum values** (view, tab, theme) are validated against allowed values
-- **Boolean values** only accept `true` or `false`
+- **Boolean values** (`header`, `sidebar`, `console`, `run`) are `true` only when set to `true` (case-insensitive). Any other value is treated as `false`, even for parameters that default to `true`. The default applies only when the parameter is omitted
 - **Numeric values** are parsed and clamped to valid ranges
 - **Prototype pollution** is prevented by blocking dangerous object keys
 
-Invalid parameter values are silently ignored and defaults are used instead.
+Unknown example keys, unrecognized enum values, and non-numeric values are silently ignored and defaults are used instead. Out-of-range `fontSize` values are clamped, and unrecognized boolean values are treated as `false`, as described above.
 
 ## Responsive Considerations
 

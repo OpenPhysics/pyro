@@ -78,14 +78,14 @@ index.html
 
 1. Run button or Ctrl/Cmd+Enter → `handlers.handleRun` → `executor.runCode`.
 2. Executor removes any prior iframe, builds `srcdoc` HTML loading GlowScript from CDN, compiles VPython 3.2, runs `__main__`.
-3. `print()` is rewritten to `window.GS_print`; parent receives console lines via `postMessage`.
-4. Runtime errors arrive as `glowscript-error` messages and surface in the UI console/error panel.
+3. The iframe script shadows `print` with `window.GS_print` (`var print = window.GS_print`) before `eval(program)`, leaving the compiled text untouched; parent receives console lines via `postMessage`.
+4. Runtime errors are shown inside the iframe and arrive as `glowscript-error` messages; `handlers.ts` shows them in the error display (`dom.errorDisplay`).
 5. Stop removes the iframe and clears `appState.isRunning`.
 
 **Examples**
 
 - Drop `name.py` and `name.md` into `src/examples/` — Vite glob picks them up for the dropdown and Instructions tab.
-- Example keys are basename paths (supports subfolders); `queryParams` whitelists against loaded keys.
+- Example keys are paths relative to `src/examples/` without the extension (supports subfolders, e.g. `mechanics/projectile`); `queryParams` whitelists against loaded keys.
 
 **Embed URL parameters** (parsed in `queryParams.ts`, applied in `init.ts`)
 
@@ -111,7 +111,7 @@ There is **no** `tests/` directory, Vitest config, or Playwright fuzz suite in t
 | Typecheck + build  | `npm run build`   | `tsc --noEmit`, then Vite production bundle |
 | Preview prod build | `npm run preview` | Serve `dist/` locally                       |
 
-CI (`.github/workflows/ci.yml`) delegates to the OpenPhysics relay fleet workflow — effectively the same lint/typecheck/build gates, not a unit-test matrix.
+CI (`.github/workflows/ci.yml`) delegates to the OpenPhysics relay fleet workflows: `ci.yml` (effectively the same lint/typecheck/build gates, not a unit-test matrix), plus `shared-codeql.yml` for CodeQL analysis and, on pull requests, `shared-dependency-review.yml`.
 
 **Manual verification** (required for behavior changes): run `npm run dev`, exercise run/stop, examples, snippets, console, view modes, themes, resize gutter, and embed query params. GlowScript runs only in a real browser with WebGL.
 
