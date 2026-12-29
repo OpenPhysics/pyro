@@ -63,7 +63,7 @@
     "@replit/codemirror-indentation-markers": "^6.5.3",
     "codemirror": "^6.0.2",
     "dompurify": "^3.5.2",
-    "katex": "^0.19.1",
+    "katex": "^0.19.2",
     "marked": "^18.4.4",
     "rainbowbrackets": "^2.0.2"
   },
